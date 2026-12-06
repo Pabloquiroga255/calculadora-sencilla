@@ -1,35 +1,58 @@
-while True:
-    print("\n--- Calculadora ---")
-    print("1. Sumar")
-    print("2. Restar")
-    print("3. Multiplicar")
-    print("4. Dividir")
-    print("5. Salir")
+from flask import Flask, render_template, request
 
-    opcion = input("Ingrese una opción (1-5): ")
+app = Flask(__name__)
 
-    if opcion == "5":
-        print("¡Hasta luego!")
-        break  # Rompe el bucle y termina el programa
+SIMBOLOS = {"sumar": "+", "restar": "−", "multiplicar": "×", "dividir": "÷"}
 
-    if opcion in ["1", "2", "3", "4"]:
-        numero1 = float(input("Ingrese el primer número: "))
-        numero2 = float(input("Ingrese el segundo número: "))
 
-        if opcion == "1":
-            resultado = numero1 + numero2
-            print("Resultado:", resultado)
-        elif opcion == "2":
-            resultado = numero1 - numero2
-            print("Resultado:", resultado)
-        elif opcion == "3":
-            resultado = numero1 * numero2
-            print("Resultado:", resultado)
-        elif opcion == "4":
-            if numero2 != 0:
-                resultado = numero1 / numero2
-                print("Resultado:", resultado)
-            else:
-                print("Error: No se puede dividir por cero")
-    else:
-        print("Opción no válida. Intente de nuevo.")
+def calcular(operacion, numero1, numero2):
+    if operacion == "sumar":
+        return numero1 + numero2
+    elif operacion == "restar":
+        return numero1 - numero2
+    elif operacion == "multiplicar":
+        return numero1 * numero2
+    elif operacion == "dividir":
+        if numero2 == 0:
+            raise ZeroDivisionError
+        return numero1 / numero2
+
+
+def formatear(numero):
+    # Muestra 5 en vez de 5.0 y 0.3 en vez de 0.30000000000000004
+    numero = round(numero, 10)
+    return str(int(numero)) if numero == int(numero) else str(numero)
+
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    resultado = None
+    error = None
+    operacion_texto = None
+    numero1 = request.form.get("numero1", "")
+    numero2 = request.form.get("numero2", "")
+
+    if request.method == "POST":
+        operacion = request.form.get("operacion")
+        try:
+            n1 = float(numero1.replace(",", "."))
+            n2 = float(numero2.replace(",", "."))
+            operacion_texto = f"{formatear(n1)} {SIMBOLOS[operacion]} {formatear(n2)}"
+            resultado = formatear(calcular(operacion, n1, n2))
+        except (ValueError, KeyError):
+            error = "Ingresa dos números válidos"
+        except ZeroDivisionError:
+            error = "Error: No se puede dividir por cero"
+
+    return render_template(
+        "index.html",
+        numero1=numero1,
+        numero2=numero2,
+        resultado=resultado,
+        error=error,
+        operacion_texto=operacion_texto,
+    )
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
