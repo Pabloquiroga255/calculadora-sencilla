@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Sencilla</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- PyScript: permite ejecutar Python en el navegador -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.js"></script>
+</head>
+<body>
+  <main class="calculadora">
+    <h1>Calculadora</h1>
+    <p class="subtitulo">Suma, resta, multiplica y divide dos números.</p>
+
+    <label for="numero1">Primer número</label>
+    <input type="text" id="numero1" placeholder="0" inputmode="decimal" autofocus>
+
+    <label for="numero2">Segundo número</label>
+    <input type="text" id="numero2" placeholder="0" inputmode="decimal">
+
+    <div class="operaciones">
+      <button id="sumar" disabled>+</button>
+      <button id="restar" disabled>−</button>
+      <button id="multiplicar" disabled>×</button>
+      <button id="dividir" disabled>÷</button>
+    </div>
+
+    <section class="pantalla">
+      <p id="operacion" class="operacion">Cargando Python...</p>
+      <p id="resultado" class="resultado">0</p>
+    </section>
+  </main>
+
+  <!-- Aquí se carga el código Python -->
+  <script type="mpy" src="main.py"></script>
+</body>
+</html>
