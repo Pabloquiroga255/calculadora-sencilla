@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Sencilla</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="calculadora">
+    <h1>Calculadora</h1>
+    <p class="subtitulo">Suma, resta, multiplica y divide dos números.</p>
+
+    <form method="POST">
+      <label for="numero1">Primer número</label>
+      <input type="text" id="numero1" name="numero1" value="{{ numero1 }}" placeholder="0" autofocus>
+
+      <label for="numero2">Segundo número</label>
+      <input type="text" id="numero2" name="numero2" value="{{ numero2 }}" placeholder="0">
+
+      <div class="operaciones">
+        <button type="submit" name="operacion" value="sumar">+</button>
+        <button type="submit" name="operacion" value="restar">−</button>
+        <button type="submit" name="operacion" value="multiplicar">×</button>
+        <button type="submit" name="operacion" value="dividir">÷</button>
+      </div>
+    </form>
+
+    <section class="pantalla">
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% elif resultado is not none %}
+        <p class="operacion">{{ operacion_texto }}</p>
+        <p class="resultado">{{ resultado }}</p>
+      {% else %}
+        <p class="operacion">Ingresa dos números y elige una operación</p>
+        <p class="resultado">0</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
